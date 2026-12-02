@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "TSX Comment Review",
+      "trigger": "PostFileSave",
+      "description": "On TSX file save, review comments against best practices and add missing comments only, without changing code.",
+      "matcher": "\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "A .tsx file was just saved. Review that file's comments against best practices: a short doc comment (JSDoc/TSDoc) on exported components, hooks, and utilities describing purpose, props, and return value where not obvious; brief 'why' comments for non-obvious logic, workarounds, effects, and side effects; no comments that merely restate the code. If the commenting is inadequate, add the missing comments directly in the file. Only add or edit comments. Do not modify, reformat, or reorder any code. If the comments are already adequate, make no changes and do not edit the file. Do not comment on trivial code. Because your edit will save the file again, avoid looping: if the only changes since your last review are comments you added, make no further edits."
+      }
+    }
+  ]
+}
